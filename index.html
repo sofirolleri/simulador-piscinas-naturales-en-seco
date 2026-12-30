@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piscinas Naturales en Seco | ARQUILÓSOPHY®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --border: #E6DFCE;
+      --gold: #B89F6D;
+      --gold-light: #E2C992;
+      --gold-dark: #9E8656;
+      --gold-soft: #F7F1E3;
+      --mint: #98D8C1;
+      --teal: #4E7F78;
+      --text: #33312C;
+      --muted: #706A5E;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(96, 78, 40, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F4EFE4 100%);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 14px 12px 32px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado: A | ARQUILÓSOPHY | RAÍZ   ···   ALIANZA TÉCNICA */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-a { height: 36px; width: auto; display: block; }
+    .brand-divider { width: 1px; height: 28px; background: var(--border); }
+    .brand-info { display: flex; flex-direction: column; }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-logo-raiz {
+      height: 34px;
+      width: auto;
+      display: block;
+      filter: grayscale(100%) sepia(32%) saturate(75%) brightness(0.95);
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+    }
+
+    .header-partners {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .partners-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .partner-logo-coripa {
+      height: 36px;
+      width: auto;
+      display: block;
+      filter: grayscale(100%) sepia(38%) saturate(85%) brightness(0.88) contrast(1.18);
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+    }
+
+    .partner-logo-integra {
+      height: 34px;
+      width: auto;
+      display: block;
+      border-radius: 6px;
+      filter: grayscale(100%) sepia(34%) saturate(78%) brightness(0.96) contrast(1.06);
+      opacity: 0.92;
+    }
+
+    header.hero {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4.2vw, 42px);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      margin-bottom: 2px;
+      line-height: 1.1;
+    }
+
+    header.hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Selector de modo con íconos SVG minimalistas en dorado */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-icon {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold-dark);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(100, 80, 35, 0.06);
+      border: 1px solid #E5D9BE;
+    }
+
+    .mode-btn.active .mode-icon { opacity: 1; }
+
+    /* Contenedor exterior del visor + botones (evita recorte en celular) */
+    .viewer-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .viewer {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ECE6D8;
+      border: 1px solid var(--border);
+    }
+
+    .viewer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 252, 245, 0.94);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(184, 159, 109, 0.5);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      z-index: 10;
+    }
+
+    /* Columna flotante a la izquierda en escritorio (afuera del overflow:hidden) */
+    .floating-col {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 20;
+      width: 186px;
+    }
+
+    .col-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+      padding-left: 2px;
+      margin-bottom: 1px;
+    }
+
+    .glass-btn {
+      background: rgba(25, 25, 22, 0.44);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass-btn small {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 1px;
+    }
+
+    .glass-btn:hover {
+      background: rgba(25, 25, 22, 0.6);
+      border-color: #FFFFFF;
+    }
+
+    .glass-btn.active {
+      background: rgba(25, 25, 22, 0.64);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      border-width: 1.5px;
+      font-weight: 600;
+    }
+
+    .glass-btn.active small { color: #F4E6C5; }
+
+    .glass-btn.bio.active {
+      background: rgba(22, 34, 30, 0.66);
+      border-color: var(--mint);
+      color: var(--mint);
+      border-width: 1.5px;
+      font-weight: 600;
+    }
+
+    .glass-btn.bio.active small { color: #D9F2E8; }
+
+    /* Barra finita descriptiva al pie de la foto */
+    .viewer-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      margin-top: 10px;
+    }
+
+    /* Tira horizontal de beneficios */
+    .benefits-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      padding: 12px 4px;
+      margin: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefit-item { text-align: left; }
+    .benefit-item .num { font-size: 9.5px; font-weight: 600; color: var(--gold-dark); letter-spacing: 0.05em; }
+    .benefit-item h3 { font-size: 12px; font-weight: 600; color: var(--text); margin: 2px 0; }
+    .benefit-item p { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+
+    /* Fila final compacta */
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--gold-soft);
+      border: 1px solid #E5D9BE;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .size-block { display: flex; flex-direction: column; gap: 5px; }
+    .size-pills { display: flex; gap: 6px; }
+
+    .size-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .size-pill small { display: block; font-size: 9.5px; color: var(--muted); font-weight: 400; }
+    .size-pill:hover { border-color: var(--gold); }
+    .size-pill.active { background: var(--gold); border-color: var(--gold); color: #FFFFFF; font-weight: 600; }
+    .size-pill.active small { color: #FBF5E9; }
+
+    .price-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+    }
+
+    .price-value {
+      font-size: clamp(20px, 2.4vw, 24px);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .savings-mini { display: flex; gap: 8px; }
+
+    .mini-chip {
+      background: var(--surface);
+      border: 1px solid #E5DEC9;
+      border-radius: 9px;
+      padding: 6px 10px;
+    }
+
+    .mini-chip strong { color: var(--teal); font-size: 12.5px; font-weight: 600; display: block; }
+    .mini-chip span { font-size: 9.5px; color: var(--muted); }
+
+    .action-block {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 240px;
+      flex: 0 0 auto;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .wa-btn:hover { background: var(--gold-dark); }
+
+    /* Botón secundario de PDF: aparece recién después de tocar WhatsApp */
+    .pdf-unlock-btn {
+      display: none;
+      margin-top: 7px;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pdf-unlock-btn.visible { display: inline-flex; }
+    .pdf-unlock-btn:hover { background: #EDF4F2; }
+
+    .cta-hint {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 5px;
+      max-width: 250px;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .footer-signature {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      text-align: center;
+    }
+
+    .sig-person { font-size: 12.5px; font-weight: 500; color: var(--text); }
+    .sig-person span { font-weight: 400; color: var(--muted); }
+    .sig-sep { width: 1px; height: 14px; background: #D6CEBC; }
+
+    /* ===== Adaptación limpia para celular (botones siempre visibles debajo de la foto) ===== */
+    @media (max-width: 820px) {
+      .brand-bar { justify-content: center; text-align: center; }
+      .header-partners { justify-content: center; flex-wrap: wrap; }
+      .floating-col {
+        position: static;
+        transform: none;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .col-tag {
+        width: 100%;
+        color: var(--muted);
+        text-shadow: none;
+        margin-bottom: 2px;
+      }
+      .glass-btn {
+        flex: 1 1 calc(50% - 6px);
+        color: var(--text);
+        text-shadow: none;
+        border-color: var(--border);
+        background: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .glass-btn small { color: var(--muted); }
+      .glass-btn.active {
+        background: var(--gold-soft);
+        border-color: var(--gold);
+        color: var(--gold-dark);
+      }
+      .glass-btn.active small { color: var(--gold-dark); }
+      .glass-btn.bio.active {
+        background: #EDF6F2;
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      .glass-btn.bio.active small { color: var(--teal); }
+      .benefits-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .result-row { flex-direction: column; align-items: stretch; }
+      .size-pills { justify-content: space-between; }
+      .size-pill { flex: 1; }
+      .action-block { min-width: 100%; }
+      .cta-hint { max-width: 100%; }
+      .sig-sep { display: none; }
+      .footer-signature { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Encabezado: A | ARQUILÓSOPHY | RAÍZ   ···   ALIANZA TÉCNICA -->
+    <div class="brand-bar">
+      <div class="brand-left">
+        <img src="logo-a-oscuro.png" alt="Logo ARQUILÓSOPHY" class="brand-logo-a" />
+        <div class="brand-divider"></div>
+        <div class="brand-info">
+          <div class="brand-name">ARQUILÓSOPHY</div>
+          <div class="brand-sub">Arquitectura &amp; Desarrollo</div>
+        </div>
+        <div class="brand-divider"></div>
+        <img src="logo-raiz.png" alt="Logo RAÍZ" class="brand-logo-raiz" />
+      </div>
+
+      <div class="header-partners">
+        <span class="partners-label">Alianza Técnica</span>
+        <img src="logo-coripa.png" alt="Coripa SHOP" title="Coripa SHOP" class="partner-logo-coripa" />
+        <img src="logo-integra.jpeg" alt="Integra Biopiscinas" title="Integra Biopiscinas" class="partner-logo-integra" />
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1>Piscinas Naturales en Seco</h1>
+      <p>Visualizá opciones, compará beneficios y armá tu resumen preliminar en segundos.</p>
+    </header>
+
+    <section class="card">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeNueva" onclick="setMode('nueva')">
+          <svg class="mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5C12.7 8 16 11.3 21.5 12C16 12.7 12.7 16 12 21.5C11.3 16 8 12.7 2.5 12C8 11.3 11.3 8 12 2.5Z" />
+          </svg>
+          Obra Nueva (Desde cero)
+        </button>
+        <button class="mode-btn" id="modeRescate" onclick="setMode('rescate')">
+          <svg class="mode-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          Rescate &amp; Reconversión
+        </button>
+      </div>
+
+      <!-- Visor + columna de botones AFUERA de overflow:hidden -->
+      <div class="viewer-wrap">
+        <div class="viewer">
+          <img id="mainImg" src="caribe.jpeg" alt="Vista previa de piscina" fetchpriority="high" decoding="async" />
+          <div class="badge-overlay" id="imgBadge">Obra Nueva · Seco · Caribe</div>
+        </div>
+        <div class="floating-col" id="floatingLeft"></div>
+      </div>
+
+      <div class="viewer-desc" id="viewerDesc"></div>
+
+      <!-- Tira horizontal de beneficios -->
+      <div class="benefits-strip">
+        <div class="benefit-item">
+          <div class="num">01 · TIEMPO</div>
+          <h3>Plazo récord</h3>
+          <p>Obra limpia en días, sin meses de espera ni camiones mixer.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="num">02 · INVERSIÓN</div>
+          <h3>Menor costo</h3>
+          <p>Ahorro estimado frente a la construcción tradicional de hormigón.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="num">03 · NOBLEZA</div>
+          <h3>Cero fisuras</h3>
+          <p>Geomembrana flexible CORIPA que acompaña el movimiento del suelo.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="num">04 · CUIDADO</div>
+          <h3>Menor mantenimiento</h3>
+          <p>Superficie no porosa (menos algas) u opción biológica sin cloro.</p>
+        </div>
+        <div class="benefit-item">
+          <div class="num">05 · PAISAJE</div>
+          <h3>Integración natural</h3>
+          <p>Estética orgánica y amigable con el entorno y el ciclo hídrico.</p>
+        </div>
+      </div>
+
+      <!-- Barra final compacta -->
+      <div class="result-row">
+        <div class="size-block">
+          <div class="price-label">Tamaño</div>
+          <div class="size-pills">
+            <button class="size-pill active" data-size="6x3" onclick="setSize('6x3', this)">6×3 m<small>18 m²</small></button>
+            <button class="size-pill" data-size="8x4" onclick="setSize('8x4', this)">8×4 m<small>32 m²</small></button>
+            <button class="size-pill" data-size="10x4" onclick="setSize('10x4', this)">10×4 m<small>40 m²</small></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="price-label">Rango estimativo llave en mano</div>
+          <div class="price-value" id="priceRange">USD 9.350 – 9.800</div>
+        </div>
+
+        <div class="savings-mini">
+          <div class="mini-chip">
+            <strong id="timeSave">~88% menos</strong>
+            <span id="timeDetail">5–7 días vs. ~60 días</span>
+          </div>
+          <div class="mini-chip">
+            <strong id="costSave">~30% ahorro</strong>
+            <span>vs. tradicional</span>
+          </div>
+        </div>
+
+        <div class="action-block">
+          <a class="wa-btn" id="waLink" href="#" target="_blank" rel="noopener" onclick="unlockPdf()">
+            Enviar resumen por WhatsApp
+          </a>
+          <button type="button" class="pdf-unlock-btn" id="pdfBtn" onclick="openBenefitsPdf()">
+            Descargar Ficha de Beneficios (PDF)
+          </button>
+          <div class="cta-hint" id="ctaHint">
+            Compartilo por WhatsApp para recibir una copia y habilitar tu ficha preliminar en PDF.
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Valores orientativos preliminares:</strong> se ajustan en reunión y presupuesto definitivo según terreno, napa, accesos y diseño.
+      </div>
+    </section>
+
+    <footer class="footer-signature">
+      <div class="sig-person">Sofía Rolleri <span>· Arquitecta Mat. CPAU 25391</span></div>
+      <div class="sig-sep"></div>
+      <div class="sig-person">Daniel Florentin <span>· Constructor + Equipos Técnicos</span></div>
+    </footer>
+  </div>
+
+  <script>
+    // Precarga escalonada: primero carga caribe.jpeg, después el resto de a una
+    const secondaryImages = [
+      'arena.jpeg',
+      'negra.jpeg',
+      'biopiscina-organica.jpeg',
+      'biopiscina-recta.jpeg',
+      'rescate.jpeg',
+      'rescate-seco-recta.jpeg'
+    ];
+
+    window.addEventListener('load', () => {
+      let idx = 0;
+      const loadNext = () => {
+        if (idx >= secondaryImages.length) return;
+        const img = new Image();
+        img.onload = img.onerror = () => setTimeout(loadNext, 250);
+        img.src = secondaryImages[idx++];
+      };
+      setTimeout(loadNext, 800);
+    });
+
+    const state = {
+      mode: 'nueva',
+      selected: 'caribe',
+      size: '6x3',
+      system: 'seco'
+    };
+
+    const optionsNueva = [
+      { id: 'caribe', label: 'Seco · Caribe', sub: 'Blanca / Turquesa', img: 'caribe.jpeg', type: 'seco', desc: 'Piscina en seco con geomembrana clara, agua turquesa, borde de rocas y cascada natural.' },
+      { id: 'arena', label: 'Seco · Arena', sub: 'Beige unificado', img: 'arena.jpeg', type: 'seco', desc: 'Piscina en seco en tono arena con borde curvo de estuco beige y sector exterior de arena.' },
+      { id: 'negra', label: 'Seco · Negra', sub: 'Efecto espejo', img: 'negra.jpeg', type: 'seco', desc: 'Piscina en seco con geomembrana negra efecto espejo, cascada y paisajismo verde arquitectónico.' },
+      { id: 'bio-org', label: 'Biopiscina · Orgánica', sub: 'Sin cloro', img: 'biopiscina-organica.jpeg', type: 'bio', desc: 'Biopiscina orgánica con zona de fitodepuración lateral, tabique bajo y vegetación natural.' },
+      { id: 'bio-rec', label: 'Biopiscina · Recta', sub: 'Sin cloro', img: 'biopiscina-recta.jpeg', type: 'bio', desc: 'Biopiscina rectangular con amplia zona de regeneración vegetal, grava y deck de madera.' }
+    ];
+
+    const optionsRescate = [
+      { id: 'rescate-antes', label: 'Antes (Deteriorada)', sub: 'Estructura rota', img: 'rescate.jpeg', type: 'seco', desc: 'Estado inicial: piscina de material fisurada y en desuso antes del rescate técnico.' },
+      { id: 'rescate-bio', label: 'Después · Biopiscina', sub: 'Natural sin cloro', img: 'biopiscina-recta.jpeg', type: 'bio', desc: 'Reconversión sobre el casco existente a biopiscina natural con zona de regeneración vegetal y deck.' },
+      { id: 'rescate-seco', label: 'Después · En Seco', sub: 'Espejo de agua', img: 'rescate-seco-recta.jpeg', type: 'seco', desc: 'Reconversión con geomembrana CORIPA, borde natural, cascada y paisajismo lateral.' }
+    ];
+
+    const pricing = {
+      '6x3': {
+        seco: { range: 'USD 9.350 – 9.800', time: '~88% menos', timeTxt: '5–7 días vs. ~60 días', cost: '~30% ahorro' },
+        bio:  { range: 'USD 11.800 – 13.500', time: '~75% menos', timeTxt: '12–15 días vs. ~60 días', cost: '~20% ahorro' }
+      },
+      '8x4': {
+        seco: { range: 'USD 13.900 – 15.200', time: '~85% menos', timeTxt: '7–10 días vs. ~75 días', cost: '~30% ahorro' },
+        bio:  { range: 'USD 17.500 – 19.800', time: '~72% menos', timeTxt: '15–20 días vs. ~75 días', cost: '~20% ahorro' }
+      },
+      '10x4': {
+        seco: { range: 'USD 16.800 – 18.500', time: '~82% menos', timeTxt: '10–12 días vs. ~90 días', cost: '~30% ahorro' },
+        bio:  { range: 'USD 21.000 – 24.000', time: '~70% menos', timeTxt: '18–22 días vs. ~90 días', cost: '~20% ahorro' }
+      }
+    };
+
+    function getCurrentOption() {
+      const list = state.mode === 'nueva' ? optionsNueva : optionsRescate;
+      return list.find(o => o.id === state.selected) || list[0];
+    }
+
+    function renderLeftControls() {
+      const list = state.mode === 'nueva' ? optionsNueva : optionsRescate;
+      const box = document.getElementById('floatingLeft');
+      box.innerHTML = `<div class="col-tag">${state.mode === 'nueva' ? 'Terminación' : 'Comparativa'}</div>`;
+
+      if (!list.some(o => o.id === state.selected)) state.selected = list[0].id;
+
+      list.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'glass-btn' + (opt.type === 'bio' ? ' bio' : '') + (state.selected === opt.id ? ' active' : '');
+        btn.innerHTML = `${opt.label}<small>${opt.sub}</small>`;
+        btn.onclick = () => {
+          state.selected = opt.id;
+          state.system = opt.type;
+          renderLeftControls();
+          updateViewer();
+          updateQuote();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function updateViewer() {
+      const opt = getCurrentOption();
+      document.getElementById('mainImg').src = opt.img;
+      document.getElementById('imgBadge').textContent = state.mode === 'nueva'
+        ? `Obra Nueva · ${opt.label}`
+        : (opt.id === 'rescate-antes' ? 'ANTES · Piscina deteriorada' : `DESPUÉS · ${opt.label}`);
+      document.getElementById('viewerDesc').textContent = opt.desc;
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      state.selected = mode === 'nueva' ? 'caribe' : 'rescate-antes';
+      state.system = 'seco';
+      document.getElementById('modeNueva').classList.toggle('active', mode === 'nueva');
+      document.getElementById('modeRescate').classList.toggle('active', mode === 'rescate');
+      renderLeftControls();
+      updateViewer();
+      updateQuote();
+    }
+
+    function setSize(size, el) {
+      state.size = size;
+      document.querySelectorAll('[data-size]').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const q = pricing[state.size][state.system];
+      document.getElementById('priceRange').textContent = q.range;
+      document.getElementById('timeSave').textContent = q.time;
+      document.getElementById('timeDetail').textContent = q.timeTxt;
+      document.getElementById('costSave').textContent = q.cost;
+
+      const opt = getCurrentOption();
+      const modoTxt = state.mode === 'nueva' ? 'Obra Nueva' : 'Rescate y Reconversión';
+      const sysTxt = state.system === 'seco' ? 'Piscina en Seco' : 'Biopiscina';
+
+      const msg = encodeURIComponent(
+        `Hola Sofía! Esta es mi elección aproximada en el Simulador de Piscinas Naturales en Seco (ARQUILÓSOPHY · RAÍZ®):\n` +
+        `• Proyecto: ${modoTxt}\n` +
+        `• Opción elegida: ${opt.label}\n` +
+        `• Tamaño aprox.: ${state.size} m (${sysTxt})\n` +
+        `• Ahorro estimado: ${q.time} (${q.timeTxt}) | ${q.cost} vs. tradicional\n` +
+        `Me gustaría recibir mi ficha preliminar de beneficios y coordinar un análisis gratuito. ¡Gracias!`
+      );
+      document.getElementById('waLink').href = `https://wa.me/5491136095482?text=${msg}`;
+    }
+
+    // Desbloquea la ficha PDF al hacer clic en WhatsApp
+    function unlockPdf() {
+      const btn = document.getElementById('pdfBtn');
+      const hint = document.getElementById('ctaHint');
+      btn.classList.add('visible');
+      hint.textContent = '¡Listo! Ya podés descargar tu ficha preliminar de beneficios en PDF.';
+    }
+
+    // Genera la Ficha de Análisis & Beneficios en PDF (sin precio ni presupuesto)
+    function openBenefitsPdf() {
+      const opt = getCurrentOption();
+      const q = pricing[state.size][state.system];
+      const modoTxt = state.mode === 'nueva' ? 'Obra Nueva (Desde cero)' : 'Rescate & Reconversión';
+      const sysTxt = state.system === 'seco' ? 'Piscina en Seco (Geomembrana CORIPA)' : 'Biopiscina Natural (Sin cloro)';
+      const fecha = new Date().toLocaleDateString('es-AR');
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Permití las ventanas emergentes en tu navegador para generar el PDF.');
+        return;
+      }
+
+      const absImg = new URL(opt.img, window.location.href).href;
+      const logoA = new URL('logo-a-oscuro.png', window.location.href).href;
+      const logoRaiz = new URL('logo-raiz.png', window.location.href).href;
+      const logoCoripa = new URL('logo-coripa.png', window.location.href).href;
+      const logoIntegra = new URL('logo-integra.jpeg', window.location.href).href;
+
+      win.document.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ficha Preliminar de Beneficios | ${opt.label}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #33312C; background: #FAF8F3; padding: 28px; }
+    .sheet { max-width: 780px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E6DFCE; border-radius: 16px; padding: 28px 32px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E6DFCE; padding-bottom: 14px; margin-bottom: 18px; }
+    .hdr-l { display: flex; align-items: center; gap: 10px; }
+    .hdr-r { display: flex; align-items: center; gap: 12px; }
+    .sep { width: 1px; height: 24px; background: #E6DFCE; }
+    .bname { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; }
+    .bsub { font-size: 9.5px; color: #706A5E; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; color: #33312C; margin-bottom: 4px; }
+    .subtitle { font-size: 12.5px; color: #706A5E; margin-bottom: 16px; }
+    .hero-img { width: 100%; height: 290px; object-fit: cover; border-radius: 12px; border: 1px solid #E6DFCE; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: #F7F1E3; border: 1px solid #E5D9BE; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+    .lbl { font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #9E8656; }
+    .val { font-size: 13.5px; font-weight: 600; color: #33312C; margin-top: 2px; }
+    .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .imp-box { background: #EDF4F2; border: 1px solid #CFE0DB; border-radius: 12px; padding: 14px; text-align: center; }
+    .imp-box strong { font-size: 22px; color: #4E7F78; display: block; }
+    .imp-box span { font-size: 11px; color: #546662; }
+    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #9E8656; margin-bottom: 10px; }
+    .ben { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 18px; }
+    .ben div { border: 1px solid #E6DFCE; border-radius: 10px; padding: 10px; background: #FAF8F3; }
+    .ben b { font-size: 10.5px; display: block; margin-bottom: 3px; }
+    .ben p { font-size: 9.5px; color: #706A5E; line-height: 1.3; }
+    .note { font-size: 10.5px; color: #706A5E; border-left: 3px solid #B89F6D; padding: 8px 12px; background: #FAF8F3; margin-bottom: 16px; }
+    .ftr { border-top: 1px solid #E6DFCE; padding-top: 12px; display: flex; justify-content: space-between; font-size: 11px; color: #706A5E; }
+    .print-bar { text-align: center; margin-bottom: 14px; }
+    .print-btn { background: #B89F6D; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { border: none; border-radius: 0; padding: 16px; }
+      .print-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Guardar como PDF / Imprimir</button>
+  </div>
+  <div class="sheet">
+    <div class="hdr">
+      <div class="hdr-l">
+        <img src="${logoA}" style="height:30px;" />
+        <div class="sep"></div>
+        <div><div class="bname">ARQUILÓSOPHY</div><div class="bsub">Arquitectura &amp; Desarrollo</div></div>
+        <div class="sep"></div>
+        <img src="${logoRaiz}" style="height:28px;" />
+      </div>
+      <div class="hdr-r">
+        <img src="${logoCoripa}" style="height:28px; filter:grayscale(100%); mix-blend-mode:multiply;" />
+        <img src="${logoIntegra}" style="height:26px; border-radius:4px; filter:grayscale(100%);" />
+      </div>
+    </div>
+
+    <h1>Ficha Preliminar de Sistema &amp; Beneficios</h1>
+    <div class="subtitle">Emitida el ${fecha} · Documento orientativo de análisis comparativo (no constituye presupuesto formal).</div>
+
+    <img src="${absImg}" class="hero-img" alt="${opt.label}" />
+
+    <div class="grid">
+      <div><div class="lbl">Modalidad</div><div class="val">${modoTxt}</div></div>
+      <div><div class="lbl">Opción seleccionada</div><div class="val">${opt.label}</div></div>
+      <div><div class="lbl">Sistema constructivo</div><div class="val">${sysTxt}</div></div>
+      <div><div class="lbl">Tamaño de referencia</div><div class="val">${state.size} m</div></div>
+    </div>
+
+    <div class="impact">
+      <div class="imp-box">
+        <strong>${q.time} en obra</strong>
+        <span>Estimado: ${q.timeTxt}</span>
+      </div>
+      <div class="imp-box">
+        <strong>${q.cost} estimado</strong>
+        <span>Frente a piscina tradicional de hormigón</span>
+      </div>
+    </div>
+
+    <h2>Principales beneficios del sistema</h2>
+    <div class="ben">
+      <div><b>01 · Plazo récord</b><p>Obra limpia en días, sin camiones mixer ni meses de espera.</p></div>
+      <div><b>02 · Menor costo</b><p>Ahorro estimado frente a la obra tradicional.</p></div>
+      <div><b>03 · Cero fisuras</b><p>Geomembrana flexible que acompaña el suelo.</p></div>
+      <div><b>04 · Bajo cuidado</b><p>Superficie no porosa o fitodepuración sin cloro.</p></div>
+      <div><b>05 · Integración</b><p>Estética natural y bajo impacto ambiental.</p></div>
+    </div>
+
+    <div class="note">
+      <strong>Nota importante:</strong> Esta ficha resume los beneficios técnicos y plazos comparativos de la opción seleccionada. <strong>No representa un presupuesto ni un valor cerrado.</strong> Los alcances finales y costos se definen luego de la visita y análisis técnico del terreno.
+    </div>
+
+    <div class="ftr">
+      <div><strong>Sofía Rolleri</strong> · Arquitecta Mat. CPAU 25391 &nbsp;|&nbsp; <strong>Daniel Florentin</strong> · Constructor</div>
+      <div>WhatsApp: +54 9 11 3609-5482</div>
+    </div>
+  </div>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    renderLeftControls();
+    updateViewer();
+    updateQuote();
+  </script>
+</body>
+</html>
